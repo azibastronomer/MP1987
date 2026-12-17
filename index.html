@@ -1,0 +1,3925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#030303">
+<title>IKL Transfer™</title>
+
+<style>
+
+/* =========================================================
+   IKL TECHNOLOGIES™ — GLOBAL THEME
+========================================================= */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+:root{
+    --red:#d60000;
+    --red2:#ef0000;
+    --black:#030303;
+    --panel:#0a0a0a;
+    --panel2:#101010;
+    --border:#202020;
+    --text:#f2f2f2;
+    --muted:#777;
+}
+
+html,body{
+    min-height:100%;
+    background:var(--black);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    overflow-x:hidden;
+    padding-bottom:100px;
+}
+
+button,input{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* =========================================================
+   BOOT SCREEN
+========================================================= */
+
+#bootScreen{
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    background:#000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:opacity .8s ease;
+}
+
+.boot{
+    width:min(520px,85vw);
+}
+
+.boot-brand{
+    color:var(--red);
+    font-family:monospace;
+    font-size:13px;
+    letter-spacing:5px;
+    margin-bottom:12px;
+}
+
+.boot-title{
+    font-size:clamp(32px,8vw,55px);
+    font-weight:900;
+    letter-spacing:2px;
+    margin-bottom:28px;
+}
+
+.boot-line{
+    min-height:20px;
+    color:#888;
+    font-family:monospace;
+    font-size:12px;
+    margin-bottom:12px;
+}
+
+.boot-track{
+    height:4px;
+    background:#171717;
+}
+
+.boot-fill{
+    width:0;
+    height:100%;
+    background:var(--red);
+    transition:width .12s linear;
+}
+
+.boot-percent{
+    margin-top:8px;
+    color:#555;
+    font:11px monospace;
+}
+
+/* =========================================================
+   APP
+========================================================= */
+
+.app{
+    width:min(1100px,100%);
+    min-height:100vh;
+    margin:auto;
+    padding:25px 25px 150px;
+}
+
+.topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    padding-bottom:22px;
+    border-bottom:1px solid #171717;
+}
+
+.brand{
+    font-weight:900;
+    letter-spacing:2px;
+    font-size:19px;
+}
+
+.brand span{
+    color:var(--red);
+}
+
+.brand sup{
+    font-size:9px;
+    color:#666;
+}
+
+.tagline{
+    color:#666;
+    font-size:11px;
+    margin-top:6px;
+}
+
+.status-pill{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 12px;
+    border:1px solid var(--border);
+    background:#090909;
+    color:#888;
+    font:10px monospace;
+}
+
+.status-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#777;
+}
+
+/* =========================================================
+   VIEWS
+========================================================= */
+
+.view{
+    display:none;
+}
+
+.view.active{
+    display:block;
+}
+
+.page-heading{
+    padding:35px 0 25px;
+}
+
+.eyebrow{
+    color:var(--red);
+    font:10px monospace;
+    letter-spacing:2px;
+    margin-bottom:9px;
+}
+
+h1{
+    font-size:clamp(27px,5vw,38px);
+    font-weight:900;
+}
+
+h2{
+    font-size:20px;
+    font-weight:800;
+}
+
+.subtle{
+    color:#777;
+    font-size:13px;
+    line-height:1.6;
+    margin-top:7px;
+}
+
+.small{
+    font-size:11px;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.button{
+    padding:12px 17px;
+    border:1px solid transparent;
+    font-size:12px;
+    font-weight:800;
+    transition:.2s;
+}
+
+.button-primary{
+    background:var(--red);
+    color:#fff;
+}
+
+.button-primary:hover{
+    background:var(--red2);
+}
+
+.button-primary:disabled{
+    opacity:.35;
+    cursor:not-allowed;
+}
+
+.button-secondary{
+    background:#101010;
+    color:#bbb;
+    border-color:#292929;
+}
+
+.button-secondary:hover{
+    color:#fff;
+    border-color:#555;
+}
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+.welcome-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    padding:35px 0 25px;
+}
+
+.status-card{
+    padding:23px;
+    background:linear-gradient(115deg,#100303,#090909 60%);
+    border:1px solid #292020;
+}
+
+.status-card-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+}
+
+.status-badge{
+    padding:7px 9px;
+    border:1px solid #422020;
+    color:#ff8585;
+    background:#170707;
+    font:10px monospace;
+}
+
+.status-rule{
+    height:1px;
+    background:#292020;
+    margin:22px 0;
+}
+
+.status-facts{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.status-facts div{
+    display:grid;
+    gap:7px;
+}
+
+.status-facts span{
+    color:#666;
+    font:9px monospace;
+    letter-spacing:1px;
+}
+
+.status-facts strong{
+    font-size:12px;
+    color:#ccc;
+}
+
+/* =========================================================
+   SECTION HEADERS
+========================================================= */
+
+.section-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    margin:35px 0 15px;
+}
+
+.section-heading .eyebrow{
+    margin-bottom:5px;
+}
+
+.empty-device{
+    border:1px dashed #292929;
+    background:#080808;
+    text-align:center;
+    padding:35px 18px;
+}
+
+.empty-icon{
+    color:var(--red);
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.empty-device h3{
+    font-size:16px;
+}
+
+.empty-device p{
+    color:#777;
+    font-size:12px;
+    margin:8px 0 18px;
+}
+
+/* PAIRED DEVICES */
+
+.device-list{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+}
+
+.device-card{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    padding:17px;
+    background:#090909;
+    border:1px solid #242424;
+}
+
+.device-card-info{
+    min-width:0;
+}
+
+.device-card-name{
+    font-size:14px;
+    font-weight:800;
+}
+
+.device-card-details{
+    color:#777;
+    font:10px monospace;
+    margin-top:7px;
+    overflow-wrap:anywhere;
+}
+
+.device-card-status{
+    color:#ff7777;
+    font:10px monospace;
+    white-space:nowrap;
+}
+
+.device-card-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-shrink:0;
+}
+
+.device-auth-button{
+    padding:9px 12px;
+    background:#160606;
+    border:1px solid #542020;
+    color:#ff7777;
+    font:10px monospace;
+    font-weight:800;
+    transition:.2s;
+}
+
+.device-auth-button:hover{
+    background:#260808;
+    border-color:var(--red);
+    color:#fff;
+}
+
+.device-auth-button:disabled{
+    opacity:.4;
+    cursor:not-allowed;
+}
+
+/* =========================================================
+   DROPZONE
+========================================================= */
+
+.dropzone{
+    border:1px dashed #383838;
+    background:#080808;
+    padding:35px 20px;
+    text-align:center;
+    transition:.2s;
+}
+
+.dropzone.dragover{
+    border-color:var(--red);
+    background:#100000;
+}
+
+.upload-icon{
+    width:46px;
+    height:46px;
+    border:1px solid #3b1717;
+    color:var(--red);
+    display:grid;
+    place-items:center;
+    margin:0 auto 15px;
+    font-size:26px;
+}
+
+.dropzone h2{
+    font-size:19px;
+}
+
+.dropzone p{
+    font-size:12px;
+    color:#777;
+    margin:7px 0 17px;
+}
+
+.dropzone .tiny{
+    display:block;
+    color:#666;
+    font-size:10px;
+    margin-top:13px;
+}
+
+/* =========================================================
+   FILE QUEUE
+========================================================= */
+
+.count{
+    display:inline-grid;
+    place-items:center;
+    min-width:22px;
+    height:22px;
+    border-radius:50%;
+    background:#1b0808;
+    color:#ff7777;
+    font:10px monospace;
+}
+
+.text-button{
+    border:0;
+    background:none;
+    color:#777;
+    font-size:11px;
+}
+
+.text-button:hover{
+    color:#fff;
+}
+
+.file-list{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.empty-queue{
+    text-align:center;
+    padding:27px;
+    color:#555;
+    background:#080808;
+    border:1px solid #171717;
+    font-size:12px;
+}
+
+.file-row{
+    display:grid;
+    grid-template-columns:38px minmax(0,1fr) auto auto;
+    align-items:center;
+    gap:12px;
+    padding:11px;
+    background:#090909;
+    border:1px solid #1b1b1b;
+}
+
+.file-icon{
+    width:36px;
+    height:36px;
+    display:grid;
+    place-items:center;
+    background:#160606;
+    color:#ff7777;
+    font:11px monospace;
+}
+
+.file-name{
+    font-size:12px;
+    font-weight:700;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.file-meta{
+    font:10px monospace;
+    color:#666;
+    margin-top:5px;
+}
+
+.file-size{
+    font:10px monospace;
+    color:#888;
+    white-space:nowrap;
+}
+
+.remove-file{
+    border:0;
+    background:none;
+    color:#777;
+    font-size:19px;
+    padding:4px 7px;
+}
+
+.remove-file:hover{
+    color:#ff7777;
+}
+
+/* =========================================================
+   TRANSFER FOOTER
+========================================================= */
+
+.transfer-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    margin-top:16px;
+    padding:15px;
+    background:#090909;
+    border:1px solid #202020;
+}
+
+.transfer-footer div{
+    display:grid;
+    gap:5px;
+}
+
+.transfer-footer strong{
+    font:13px monospace;
+    color:#ddd;
+}
+
+.engine-note{
+    color:#6f6f6f;
+    font-size:10px;
+    line-height:1.5;
+    margin-top:12px;
+}
+
+/* =========================================================
+   TRANSFER HISTORY
+========================================================= */
+
+.history-list{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+}
+
+.history-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    padding:16px;
+    background:#090909;
+    border:1px solid #242424;
+}
+
+.history-info{
+    min-width:0;
+}
+
+.history-file-name{
+    color:#eee;
+    font-size:13px;
+    font-weight:800;
+    overflow-wrap:anywhere;
+}
+
+.history-file-meta{
+    color:#777;
+    font:10px monospace;
+    line-height:1.6;
+    margin-top:7px;
+}
+
+.history-direction-pill{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:8px 10px;
+    background:#071509;
+    border:1px solid #205b30;
+    color:#55db79;
+    font:9px monospace;
+    font-weight:800;
+    white-space:nowrap;
+    flex-shrink:0;
+}
+
+/* =========================================================
+   SETTINGS
+========================================================= */
+
+.settings-card{
+    background:#090909;
+    border:1px solid #202020;
+    padding:5px 18px;
+}
+
+.settings-card div{
+    display:flex;
+    justify-content:space-between;
+    gap:18px;
+    padding:16px 0;
+    border-bottom:1px solid #191919;
+}
+
+.settings-card div:last-child{
+    border:0;
+}
+
+.settings-card span{
+    color:#666;
+    font:9px monospace;
+    letter-spacing:1px;
+}
+
+.settings-card strong{
+    text-align:right;
+    font-size:12px;
+    color:#ccc;
+}
+
+/* =========================================================
+   BOTTOM NAVIGATION
+========================================================= */
+
+.bottom-nav{
+    position:fixed;
+    z-index:100;
+    left:50%;
+    bottom:14px;
+    transform:translateX(-50%);
+    width:min(500px,calc(100% - 28px));
+    height:64px;
+    background:rgba(10,10,10,.96);
+    border:1px solid #202020;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    backdrop-filter:blur(12px);
+}
+
+.nav-button{
+    border:0;
+    background:none;
+    color:#666;
+    font-size:10px;
+    min-width:55px;
+}
+
+.nav-button span{
+    display:block;
+    font-size:20px;
+    margin-bottom:3px;
+}
+
+.nav-button.active{
+    color:var(--red);
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    z-index:5000;
+    background:rgba(0,0,0,.84);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal.open{
+    display:flex;
+}
+
+.modal-box{
+    width:min(440px,100%);
+    background:#0a0a0a;
+    border:1px solid #292929;
+    padding:22px;
+}
+
+.modal-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.icon-button{
+    width:34px;
+    height:34px;
+    border:1px solid var(--border);
+    background:#090909;
+    color:#aaa;
+    font-size:21px;
+}
+
+.pair-placeholder{
+    height:100px;
+    display:grid;
+    place-items:center;
+    background:radial-gradient(circle,#210000,#090909 70%);
+    border:1px solid #241313;
+    color:var(--red);
+    font-size:42px;
+    margin-bottom:16px;
+}
+
+.modal-message{
+    font-size:14px;
+    color:#ddd;
+    margin-bottom:8px;
+}
+
+.full-width{
+    width:100%;
+    margin-top:20px;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:650px){
+
+    .app{
+        padding:20px 14px 115px;
+    }
+
+    .topbar{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .welcome-row{
+        align-items:flex-start;
+        flex-direction:column;
+        padding-top:29px;
+    }
+
+    .status-facts{
+        grid-template-columns:1fr;
+        gap:13px;
+    }
+
+    .status-facts div{
+        grid-template-columns:110px 1fr;
+        align-items:center;
+    }
+
+    .file-row{
+        grid-template-columns:34px minmax(0,1fr) auto;
+        gap:9px;
+    }
+
+    .file-size{
+        display:none;
+    }
+
+    .settings-card div{
+        flex-direction:column;
+        gap:7px;
+    }
+
+    .settings-card strong{
+        text-align:left;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     BOOT SCREEN
+===================================================== -->
+
+<section id="bootScreen">
+
+    <div class="boot">
+
+        <div class="boot-brand">
+            IKL TECHNOLOGIES™
+        </div>
+
+        <div class="boot-title">
+            IKL TRANSFER
+        </div>
+
+        <div id="bootLine" class="boot-line">
+            Initializing system...
+        </div>
+
+        <div class="boot-track">
+            <div id="bootFill" class="boot-fill"></div>
+        </div>
+
+        <div id="bootPercent" class="boot-percent">
+            0%
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MAIN APPLICATION
+===================================================== -->
+
+<div class="app">
+
+    <header class="topbar">
+
+        <div>
+
+            <div class="brand">
+                IKL <span>TRANSFER</span><sup>™</sup>
+            </div>
+
+            <div class="tagline">
+                Transfer files between your devices like never before!
+            </div>
+
+        </div>
+
+        <div class="status-pill">
+
+            <i class="status-dot"></i>
+
+            <span id="networkStatus">
+                ENGINE NOT CONNECTED
+            </span>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboardView" class="view active">
+
+            <div class="welcome-row">
+
+                <div>
+
+                    <p class="eyebrow">
+                        LOCAL FILE TRANSFER
+                    </p>
+
+                    <h1>
+                        Device dashboard
+                    </h1>
+
+                    <p class="subtle">
+                        Your devices. Your network. Your files.
+                    </p>
+
+                </div>
+
+                <button class="button button-primary" id="pairButton">
+                    ＋ Pair device
+                </button>
+
+            </div>
+
+
+            <div class="status-card">
+
+                <div class="status-card-top">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            CONNECTION STATUS
+                        </p>
+
+                        <h2>
+                            Waiting for transfer engine
+                        </h2>
+
+                    </div>
+
+                    <span class="status-badge">
+                        NOT CONNECTED
+                    </span>
+
+                </div>
+
+                <p class="subtle">
+                    The interface is ready. Device discovery and network transfers will activate when the native transfer engine is connected.
+                </p>
+
+                <div class="status-rule"></div>
+
+                <div class="status-facts">
+
+                    <div>
+                        <span>NETWORK</span>
+                        <strong>Local Wi-Fi</strong>
+                    </div>
+
+                    <div>
+                        <span>TRANSFER MODE</span>
+                        <strong>Device to device</strong>
+                    </div>
+
+                    <div>
+                        <span>CLOUD</span>
+                        <strong>Not required</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">YOUR NETWORK</p>
+                    <h2>Paired Devices</h2>
+                </div>
+
+                <span class="subtle small" id="deviceCount">
+                    0 devices
+                </span>
+
+            </div>
+
+            <div id="pairedDevicesList" class="device-list">
+
+                <div class="empty-device">
+
+                    <div class="empty-icon">⌁</div>
+
+                    <h3>No paired devices</h3>
+
+                    <p>
+                        Pair another device on the same Wi-Fi network to get started.
+                    </p>
+
+                    <button class="button button-secondary" id="pairButtonEmpty">
+                        Pair your first device
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRANSFER VIEW -->
+
+        <section id="transferView" class="view">
+
+            <div class="page-heading">
+
+                <p class="eyebrow">
+                    SEND FILES
+                </p>
+
+                <h1>
+                    Prepare a transfer
+                </h1>
+
+                <p class="subtle">
+                    Choose files, review your selection, then send them to a paired device.
+                </p>
+
+            </div>
+
+
+            <div id="dropzone" class="dropzone">
+
+                <div class="upload-icon">
+                    ↑
+                </div>
+
+                <h2>
+                    Drop files here
+                </h2>
+
+                <p>
+                    or choose files from your device
+                </p>
+
+                <button class="button button-primary" id="chooseFilesButton">
+                    Select files
+                </button>
+
+                <span class="tiny">
+                    Any file type · Multiple files supported
+                </span>
+
+                <input id="fileInput" type="file" multiple hidden>
+
+            </div>
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        TRANSFER QUEUE
+                    </p>
+
+                    <h2>
+                        Selected files
+                        <span id="fileCount" class="count">0</span>
+                    </h2>
+
+                </div>
+
+                <button class="text-button" id="clearQueueButton">
+                    Clear all
+                </button>
+
+            </div>
+
+
+            <div id="fileList" class="file-list">
+
+                <div class="empty-queue">
+                    Your selected files will appear here.
+                </div>
+
+            </div>
+
+
+            <div class="transfer-footer">
+
+                <div>
+
+                    <span class="subtle small">
+                        TOTAL SIZE
+                    </span>
+
+                    <strong id="totalSize">
+                        0 B
+                    </strong>
+
+                </div>
+
+                <button class="button button-primary" id="startTransferButton" disabled>
+                    Send files →
+                </button>
+
+            </div>
+
+
+            <p class="engine-note">
+                Transfer engine not connected. Actual Wi-Fi transfers will be enabled through the native application.
+            </p>
+
+        </section>
+
+
+        <!-- HISTORY -->
+
+        <section id="historyView" class="view">
+
+            <div class="page-heading">
+
+                <p class="eyebrow">
+                    ACTIVITY
+                </p>
+
+                <h1>
+                    Transfer history
+                </h1>
+
+                <p class="subtle">
+                    Completed transfers will appear here.
+                </p>
+
+            </div>
+
+
+            <div id="historyList" class="history-list">
+
+                <div class="empty-device">
+
+                    <div class="empty-icon">↻</div>
+
+                    <h3>
+                        No transfer activity
+                    </h3>
+
+                    <p>
+                        Your transfer history is currently empty.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SETTINGS -->
+
+        <section id="settingsView" class="view">
+
+            <div class="page-heading">
+
+                <p class="eyebrow">
+                    PREFERENCES
+                </p>
+
+                <h1>
+                    Settings
+                </h1>
+
+                <p class="subtle">
+                    IKL Transfer application information.
+                </p>
+
+            </div>
+
+
+            <div class="settings-card">
+
+                <div>
+                    <span>APPLICATION</span>
+                    <strong>IKL Transfer™</strong>
+                </div>
+
+                <div>
+                    <span>VERSION</span>
+                    <strong>0.1.0</strong>
+                </div>
+
+                <div>
+                    <span>DEVELOPER</span>
+                    <strong>IKL Technologies™</strong>
+                </div>
+
+                <div>
+                    <span>TAGLINE</span>
+                    <strong>Transfer files between your devices like never before!</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     BOTTOM NAVIGATION
+===================================================== -->
+
+<nav class="bottom-nav">
+
+    <button class="nav-button active" data-view="dashboardView">
+        <span>⌂</span>
+        Home
+    </button>
+
+    <button class="nav-button" data-view="transferView">
+        <span>⇧</span>
+        Transfer
+    </button>
+
+    <button class="nav-button" data-view="historyView">
+        <span>◷</span>
+        History
+    </button>
+
+    <button class="nav-button" data-view="settingsView">
+        <span>⚙</span>
+        Settings
+    </button>
+
+</nav>
+
+
+<!-- =====================================================
+     DEVICE PAIRING MODAL
+===================================================== -->
+
+<div class="modal" id="pairModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+                <p class="eyebrow">DEVICE CONNECTION</p>
+                <h2>Pair a device</h2>
+            </div>
+
+            <button class="icon-button" id="closePairModal">×</button>
+
+        </div>
+
+        <div class="pair-placeholder">⌁</div>
+
+        <p class="modal-message" id="pairModalMessage">
+            Connect to another device on your local Wi-Fi network.
+        </p>
+
+        <div id="windowsPairControls">
+
+            <label class="subtle small" for="androidIpInput">
+                ANDROID DEVICE IPv4 ADDRESS
+            </label>
+
+            <input
+                id="androidIpInput"
+                type="text"
+                placeholder="192.168.1.100"
+                autocomplete="off"
+                spellcheck="false"
+                style="
+                    width:100%;
+                    margin-top:9px;
+                    padding:13px;
+                    background:#050505;
+                    border:1px solid #292929;
+                    color:white;
+                    outline:none;
+                "
+            >
+
+            <div id="windowsPinDisplay" class="hidden" style="
+    margin-top:15px;
+    padding:15px;
+    background:#100303;
+    border:1px solid #422020;
+    text-align:center;
+">
+    <p class="eyebrow">YOUR ONE-TIME PAIRING PIN</p>
+
+    <strong id="windowsPairingPin" style="
+        display:block;
+        color:#ff4444;
+        font:900 32px monospace;
+        letter-spacing:8px;
+        margin:10px 0;
+    ">000000</strong>
+
+    <p class="subtle small">
+        Enter this PIN on your Android device.
+        It expires after 60 seconds.
+    </p>
+</div>
+
+            <button
+                class="button button-primary full-width"
+                id="connectDeviceButton">
+                CONNECT DEVICE
+            </button>
+
+        </div>
+
+        <p id="pairModalStatus" class="subtle small">
+            Both devices must be connected to the same Wi-Fi network.
+        </p>
+
+        <button
+            class="button button-secondary full-width"
+            id="closePairButton">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+     INCOMING DEVICE PAIRING REQUEST
+===================================================== -->
+
+<div class="modal" id="incomingPairModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+                <p class="eyebrow">INCOMING CONNECTION</p>
+                <h2>Pairing request</h2>
+            </div>
+
+            <span class="status-badge">AWAITING APPROVAL</span>
+
+        </div>
+
+        <div class="pair-placeholder">⌁</div>
+
+        <p class="modal-message" id="incomingPairingMessage">
+    An unknown device wants to connect to IKL Transfer.
+</p>
+
+        <div class="settings-card">
+
+            <div>
+                <span>DEVICE NAME</span>
+                <strong id="incomingDeviceName">Unknown device</strong>
+            </div>
+
+            <div>
+                <span>PLATFORM</span>
+                <strong id="incomingDevicePlatform">Unknown</strong>
+            </div>
+
+            <div>
+                <span>NETWORK ADDRESS</span>
+                <strong id="incomingDeviceAddress">Unknown</strong>
+            </div>
+
+        </div>
+
+        <div style="margin-top:18px;">
+
+    <label class="subtle small" for="incomingPairingPin">
+        ENTER THE SIX-DIGIT PAIRING PIN
+    </label>
+
+    <input
+        id="incomingPairingPin"
+        type="text"
+        inputmode="numeric"
+        maxlength="6"
+        autocomplete="one-time-code"
+        placeholder="000000"
+        style="
+            width:100%;
+            margin-top:9px;
+            padding:15px;
+            background:#050505;
+            border:1px solid #422020;
+            color:#ff4444;
+            font:900 25px monospace;
+            letter-spacing:8px;
+            text-align:center;
+            outline:none;
+        "
+    >
+
+</div>
+
+        <p class="engine-note">
+            Only approve devices you recognize and trust.
+        </p>
+
+        <button
+            class="button button-primary full-width"
+            id="acceptPairingButton">
+            ACCEPT CONNECTION
+        </button>
+
+        <button
+            class="button button-secondary full-width"
+            id="rejectPairingButton">
+            REJECT CONNECTION
+        </button>
+
+        <p id="pairingActionStatus" class="subtle small"></p>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     INCOMING FILE TRANSFER APPROVAL
+===================================================== -->
+
+<div class="modal" id="incomingTransferModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div>
+                <p class="eyebrow">INCOMING FILE</p>
+                <h2>Transfer request</h2>
+            </div>
+
+            <span class="status-badge">AWAITING APPROVAL</span>
+
+        </div>
+
+        <div class="pair-placeholder">↓</div>
+
+        <p class="modal-message">
+            Another device wants to send you a file.
+        </p>
+
+        <div class="settings-card">
+
+            <div>
+                <span>FILE NAME</span>
+                <strong id="incomingTransferFileName">Unknown</strong>
+            </div>
+
+            <div>
+                <span>FILE SIZE</span>
+                <strong id="incomingTransferFileSize">Unknown</strong>
+            </div>
+
+            <div>
+                <span>SENDER DEVICE</span>
+                <strong id="incomingTransferDeviceName">Unknown</strong>
+            </div>
+
+        </div>
+
+        <p class="engine-note">
+            Only accept files from devices you recognize and trust.
+        </p>
+
+        <button
+            class="button button-primary full-width"
+            id="acceptTransferButton">
+            ACCEPT FILE
+        </button>
+
+        <button
+            class="button button-secondary full-width"
+            id="rejectTransferButton">
+            REJECT FILE
+        </button>
+
+        <p id="incomingTransferStatus" class="subtle small"></p>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+
+/* =========================================================
+   BOOT SEQUENCE
+========================================================= */
+
+const bootScreen = document.getElementById("bootScreen");
+const bootLine = document.getElementById("bootLine");
+const bootFill = document.getElementById("bootFill");
+const bootPercent = document.getElementById("bootPercent");
+
+const bootLines = [
+
+    "Initializing IKL Transfer...",
+    "Loading system components...",
+    "Preparing local network interface...",
+    "Loading device discovery module...",
+    "Preparing transfer engine...",
+    "Checking file system access...",
+    "Starting IKL Transfer..."
+
+];
+
+function startBootProgress(){
+
+    let progress = 0;
+
+    const interval = setInterval(()=>{
+
+        progress = Math.min(100,progress+5);
+
+        bootFill.style.width = progress+"%";
+        bootPercent.textContent = progress+"%";
+
+        const index = Math.min(
+            bootLines.length-1,
+            Math.floor((progress/100)*bootLines.length)
+        );
+
+        bootLine.textContent = bootLines[index];
+
+        if(progress>=100){
+
+            clearInterval(interval);
+
+            setTimeout(()=>{
+
+                bootScreen.style.opacity="0";
+
+                setTimeout(()=>{
+                    bootScreen.style.display="none";
+                },800);
+
+            },180);
+
+        }
+
+    },45);
+
+}
+
+startBootProgress();
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+const views = document.querySelectorAll(".view");
+const navButtons = document.querySelectorAll(".nav-button");
+
+function showView(id){
+
+    views.forEach(view=>{
+        view.classList.toggle("active",view.id===id);
+    });
+
+    navButtons.forEach(button=>{
+        button.classList.toggle(
+            "active",
+            button.dataset.view===id
+        );
+    });
+
+}
+
+navButtons.forEach(button=>{
+
+    button.addEventListener("click",()=>{
+
+        showView(button.dataset.view);
+
+    });
+
+});
+
+
+/* =========================================================
+   PAIRING MODAL
+========================================================= */
+
+const pairModal = document.getElementById("pairModal");
+const pairModalMessage = document.getElementById("pairModalMessage");
+const pairModalStatus = document.getElementById("pairModalStatus");
+const windowsPairControls = document.getElementById("windowsPairControls");
+const androidIpInput = document.getElementById("androidIpInput");
+const connectDeviceButton = document.getElementById("connectDeviceButton");
+
+function openPairModal(){
+
+    const platform = iklTransfer.getPlatform();
+
+    pairModalStatus.textContent =
+        "Both devices must be connected to the same Wi-Fi network.";
+
+    if(platform === "android"){
+
+        windowsPairControls.classList.add("hidden");
+
+        pairModalMessage.textContent =
+            "Your Android device is ready to receive pairing requests from IKL Transfer on Windows.";
+
+        pairModalStatus.textContent =
+            "Keep this application open while connecting from your Windows device.";
+
+    } else if(platform === "windows"){
+
+        windowsPairControls.classList.remove("hidden");
+
+        pairModalMessage.textContent =
+            "Enter the IPv4 address of your Android device to initiate pairing.";
+
+    } else {
+
+        windowsPairControls.classList.add("hidden");
+
+        pairModalMessage.textContent =
+            "Please open IKL Transfer using its native Android or Windows application.";
+
+        pairModalStatus.textContent =
+            "Native transfer engine unavailable.";
+
+    }
+
+    pairModal.classList.add("open");
+}
+
+function closePairModal(){
+    pairModal.classList.remove("open");
+}
+
+/* =========================================================
+   PAIRED DEVICES — WINDOWS REGISTRATION DATABASE
+========================================================= */
+
+let selectedDeviceId = null;
+
+async function loadPairedDevices(){
+
+    const container =
+        document.getElementById("pairedDevicesList");
+
+    const count =
+        document.getElementById("deviceCount");
+
+    try{
+
+        let devices = [];
+
+        const platform = iklTransfer.getPlatform();
+
+
+        /* WINDOWS — TAURI DATABASE */
+
+        if(platform === "windows"){
+
+            if(!window.__TAURI__?.core?.invoke){
+                throw new Error("Tauri API unavailable.");
+            }
+
+            devices =
+                await window.__TAURI__.core.invoke(
+                    "get_registered_devices"
+                );
+
+        }
+
+
+        /* ANDROID — SHARED PREFERENCES */
+
+        else if(platform === "android"){
+
+            const plugin =
+                window.Capacitor?.Plugins?.IKLTransfer;
+
+            if(!plugin){
+                throw new Error("Android transfer plugin unavailable.");
+            }
+
+            const result = await plugin.execute({
+                action: "getPairedDevices"
+            });
+
+            if(result.success !== true){
+                throw new Error(
+                    result.message || "Could not retrieve paired devices."
+                );
+            }
+
+            devices = result.devices || [];
+
+        }
+
+        else{
+
+            throw new Error("Native platform unavailable.");
+
+        }
+
+
+        /* RENDER DEVICES */
+
+        container.replaceChildren();
+
+        count.textContent =
+            `${devices.length} device${devices.length === 1 ? "" : "s"}`;
+
+
+        /* EMPTY STATE */
+
+        if(devices.length === 0){
+
+            const empty = document.createElement("div");
+
+            empty.className = "empty-device";
+
+            empty.innerHTML = `
+                <div class="empty-icon">⌁</div>
+                <h3>No paired devices</h3>
+                <p>Pair another device on the same Wi-Fi network to get started.</p>
+                <button class="button button-secondary" id="pairButtonEmpty">
+                    Pair your first device
+                </button>
+            `;
+
+            container.appendChild(empty);
+
+            document.getElementById("pairButtonEmpty")
+                .addEventListener("click", openPairModal);
+
+            return;
+
+        }
+
+
+        /* DEVICE CARDS */
+
+        devices.forEach(device => {
+
+            const card = document.createElement("div");
+
+            card.className = "device-card";
+
+            const info = document.createElement("div");
+
+            info.className = "device-card-info";
+
+            const name = document.createElement("div");
+
+            name.className = "device-card-name";
+
+            name.textContent =
+                device.deviceName || "Unknown device";
+
+            const details = document.createElement("div");
+
+            details.className = "device-card-details";
+
+            details.textContent =
+                `${device.platform || "Unknown"} · ${device.address || "Unknown address"}`;
+
+            const status = document.createElement("div");
+
+            status.className = "device-card-status";
+
+            status.textContent = "PAIRED";
+
+            info.append(name, details);
+
+            const actions = document.createElement("div");
+
+            actions.className = "device-card-actions";
+
+            actions.appendChild(status);
+
+
+            /* WINDOWS — ANDROID DEVICE ACTIONS */
+
+            if (
+                platform === "windows" &&
+                device.platform === "android"
+            ) {
+
+                const selectButton =
+                    document.createElement("button");
+
+                selectButton.className =
+                    "device-auth-button";
+
+                selectButton.textContent =
+                    selectedDeviceId === device.deviceId
+                        ? "SELECTED"
+                        : "SELECT";
+
+                if (selectedDeviceId === device.deviceId) {
+                    status.textContent = "TRANSFER TARGET";
+                }
+
+                selectButton.addEventListener("click", () => {
+
+                    selectedDeviceId = device.deviceId;
+
+                    loadPairedDevices();
+
+                    console.log(
+                        "[IKL TRANSFER] Selected transfer target:",
+                        device
+                    );
+
+                });
+
+                actions.appendChild(selectButton);
+
+
+                const authenticateButton =
+                    document.createElement("button");
+
+                authenticateButton.className =
+                    "device-auth-button";
+
+                authenticateButton.textContent =
+                    "AUTHENTICATE";
+
+                authenticateButton.addEventListener(
+                    "click",
+                    async () => {
+
+                        authenticateButton.disabled = true;
+
+                        authenticateButton.textContent =
+                            "VERIFYING...";
+
+                        status.textContent =
+                            "AUTHENTICATING";
+
+                        try {
+
+                            const result =
+                                await iklTransfer.authenticate(
+                                    device.deviceId
+                                );
+
+                            status.textContent =
+                                "AUTHENTICATED";
+
+                            authenticateButton.textContent =
+                                "VERIFIED";
+
+                            console.log(
+                                "[IKL TRANSFER] Device authenticated:",
+                                result
+                            );
+
+                        } catch (error) {
+
+                            status.textContent =
+                                "AUTH FAILED";
+
+                            authenticateButton.textContent =
+                                "RETRY";
+
+                            console.error(
+                                "[IKL TRANSFER] Authentication failed:",
+                                error
+                            );
+
+                            authenticateButton.disabled = false;
+
+                        }
+
+                    }
+                );
+
+                actions.appendChild(authenticateButton);
+
+            }
+
+
+            /* ANDROID — WINDOWS DEVICE ACTIONS */
+
+            if (
+                platform === "android" &&
+                device.platform === "windows"
+            ) {
+
+                const selectButton =
+                    document.createElement("button");
+
+                selectButton.className =
+                    "device-auth-button";
+
+                selectButton.textContent =
+                    selectedDeviceId === device.deviceId
+                        ? "SELECTED"
+                        : "SELECT";
+
+                if (selectedDeviceId === device.deviceId) {
+                    status.textContent = "TRANSFER TARGET";
+                }
+
+                selectButton.addEventListener("click", () => {
+
+                    selectedDeviceId = device.deviceId;
+
+                    loadPairedDevices();
+
+                    renderFiles();
+
+                    console.log(
+                        "[IKL TRANSFER] Selected Windows transfer target:",
+                        device
+                    );
+
+                });
+
+                actions.appendChild(selectButton);
+
+            }
+
+
+            card.append(info, actions);
+
+            container.appendChild(card);
+
+        });
+
+
+        console.log(
+            "[IKL TRANSFER] Registered devices loaded:",
+            devices
+        );
+
+    }catch(error){
+
+        console.error(
+            "[IKL TRANSFER] Could not load registered devices:",
+            error
+        );
+
+        count.textContent = "LOAD ERROR";
+
+    }
+
+}
+
+document.getElementById("pairButton")
+.addEventListener("click",openPairModal);
+
+document.getElementById("pairButtonEmpty")
+.addEventListener("click",openPairModal);
+
+document.getElementById("closePairModal")
+.addEventListener("click",closePairModal);
+
+document.getElementById("closePairButton")
+.addEventListener("click",closePairModal);
+
+pairModal.addEventListener("click",event=>{
+
+    if(event.target===pairModal){
+        closePairModal();
+    }
+
+});
+
+
+/* CONNECT TO ANDROID */
+
+connectDeviceButton.addEventListener("click", async () => {
+
+    const ip = androidIpInput.value.trim();
+
+    if (!ip) {
+        pairModalStatus.textContent =
+            "Enter the Android device IPv4 address.";
+        return;
+    }
+
+    connectDeviceButton.disabled = true;
+
+    const pinDisplay =
+        document.getElementById("windowsPinDisplay");
+
+    const pinText =
+        document.getElementById("windowsPairingPin");
+
+    pinDisplay.classList.add("hidden");
+
+    pairModalStatus.textContent =
+        "Generating secure pairing request...";
+
+    try {
+
+        // Generate the PIN inside the Windows Rust engine.
+        const pinResult =
+            await window.__TAURI__.core.invoke(
+                "generate_pairing_pin"
+            );
+
+        if (!pinResult.success || !/^\d{6}$/.test(pinResult.pin)) {
+            throw new Error("Could not generate a valid pairing PIN.");
+        }
+
+        const pin = pinResult.pin;
+
+        
+
+        // Display the PIN before contacting Android.
+        pinText.textContent = pin;
+        pinDisplay.classList.remove("hidden");
+
+        pairModalStatus.textContent =
+            "Enter the displayed PIN on your Android device.";
+
+
+
+        // Send the PIN with the pairing request.
+        const result = await iklTransfer.pair(
+            "IKL-ANDROID",
+            ip,
+            pin
+        );
+
+        if (!result.success) {
+            throw new Error(result.message || "Pairing failed.");
+        }
+
+        pairModalStatus.textContent =
+    result.message || "Android accepted the pairing request.";
+
+        document.getElementById("networkStatus").textContent =
+            "DEVICE PAIRED";
+            await loadPairedDevices();
+
+        console.log(
+            "[IKL TRANSFER] Pairing successful:",
+            result
+        );
+
+        setTimeout(closePairModal, 5000);
+
+    } catch (error) {
+
+        pairModalStatus.textContent = error.message;
+
+        console.error(
+            "[IKL TRANSFER] Pairing failed:",
+            error
+        );
+
+    } finally {
+
+        connectDeviceButton.disabled = false;
+
+    }
+
+}); 
+
+
+/* =========================================================
+   FILE MANAGEMENT
+========================================================= */
+
+const fileInput = document.getElementById("fileInput");
+const dropzone = document.getElementById("dropzone");
+
+const fileList = document.getElementById("fileList");
+const fileCount = document.getElementById("fileCount");
+const totalSize = document.getElementById("totalSize");
+
+const sendButton = document.getElementById("startTransferButton");
+
+let selectedFiles = [];
+let transferInProgress = false;
+
+
+/* FILE SIZE FORMATTER */
+
+function formatSize(bytes){
+
+    if(bytes===0) return "0 B";
+
+    const units = ["B","KB","MB","GB","TB"];
+
+    const index = Math.min(
+        Math.floor(Math.log(bytes)/Math.log(1024)),
+        units.length-1
+    );
+
+    return `${(bytes/Math.pow(1024,index)).toFixed(index===0?0:1)} ${units[index]}`;
+
+}
+
+
+/* =========================================================
+   IKL TRANSFER — HISTORY SYSTEM
+========================================================= */
+
+const HISTORY_STORAGE_KEY = "IKL_TRANSFER_HISTORY_V1";
+const MAX_HISTORY_ENTRIES = 100;
+
+let historyEntries = [];
+
+try {
+
+    const savedHistory =
+        JSON.parse(
+            localStorage.getItem(HISTORY_STORAGE_KEY) || "[]"
+        );
+
+    if (Array.isArray(savedHistory)) {
+        historyEntries = savedHistory;
+    }
+
+} catch (error) {
+
+    console.warn(
+        "[IKL TRANSFER] Could not load transfer history:",
+        error
+    );
+
+}
+
+
+/* SAVE HISTORY */
+
+function saveTransferHistory(){
+
+    try {
+
+        localStorage.setItem(
+            HISTORY_STORAGE_KEY,
+            JSON.stringify(historyEntries)
+        );
+
+    } catch (error) {
+
+        console.error(
+            "[IKL TRANSFER] Could not save transfer history:",
+            error
+        );
+
+    }
+
+}
+
+
+/* RENDER HISTORY */
+
+function renderTransferHistory(){
+
+    const historyList =
+        document.getElementById("historyList");
+
+    if (!historyList) return;
+
+    historyList.replaceChildren();
+
+    if (historyEntries.length === 0) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "empty-device";
+
+        empty.innerHTML = `
+            <div class="empty-icon">↻</div>
+            <h3>No transfer activity</h3>
+            <p>Your transfer history is currently empty.</p>
+        `;
+
+        historyList.appendChild(empty);
+
+        return;
+
+    }
+
+    historyEntries.forEach(entry => {
+
+        const row = document.createElement("div");
+
+        row.className = "history-row";
+
+        const info = document.createElement("div");
+
+        info.className = "history-info";
+
+        const name = document.createElement("div");
+
+        name.className = "history-file-name";
+
+        name.textContent =
+            entry.fileName || "Unknown file";
+
+        const meta = document.createElement("div");
+
+        meta.className = "history-file-meta";
+
+        const date = new Date(entry.timestamp);
+
+        const dateText =
+            Number.isNaN(date.getTime())
+                ? "Unknown date"
+                : date.toLocaleString();
+
+        meta.textContent =
+            `${formatSize(Number(entry.fileSize) || 0)} · ${entry.deviceName || "Paired device"} · ${dateText}`;
+
+        info.append(name, meta);
+
+        const pill = document.createElement("span");
+
+        pill.className = "history-direction-pill";
+
+        pill.textContent =
+            entry.direction === "outgoing"
+                ? "OUTGOING FILE"
+                : "INCOMING FILE";
+
+        row.append(info, pill);
+
+        historyList.appendChild(row);
+
+    });
+
+}
+
+
+/* RECORD SUCCESSFUL TRANSFER */
+
+function recordTransferHistory(transfer){
+
+    const direction =
+        transfer.direction === "outgoing"
+            ? "outgoing"
+            : "incoming";
+
+    const transferId =
+        transfer.transferId ||
+        transfer.transfer_id ||
+        null;
+
+    /* Prevent duplicate entries */
+
+    if (
+        transferId &&
+        historyEntries.some(
+            entry => entry.transferId === transferId
+        )
+    ) {
+        return;
+    }
+
+    const fileName =
+        transfer.fileName ||
+        transfer.name ||
+        "Unknown file";
+
+    const fileSize =
+        Number(
+            transfer.fileSize ??
+            transfer.size ??
+            0
+        );
+
+    const entry = {
+
+        transferId,
+
+        direction,
+
+        fileName,
+
+        fileSize:
+            Number.isFinite(fileSize) && fileSize >= 0
+                ? fileSize
+                : 0,
+
+        deviceName:
+            transfer.deviceName ||
+            transfer.senderDeviceName ||
+            transfer.senderDeviceId ||
+            "Paired device",
+
+        timestamp: new Date().toISOString(),
+
+        sha256: transfer.sha256 || ""
+
+    };
+
+    historyEntries.unshift(entry);
+
+    historyEntries =
+        historyEntries.slice(0, MAX_HISTORY_ENTRIES);
+
+    saveTransferHistory();
+
+    renderTransferHistory();
+
+    console.log(
+        "[IKL TRANSFER] History entry recorded:",
+        entry
+    );
+
+}
+
+
+/* FILE EXTENSION */
+
+function fileExtension(name){
+
+    const parts = name.split(".");
+
+    return parts.length>1
+        ? parts.pop().slice(0,5).toUpperCase()
+        : "FILE";
+
+}
+
+
+/* RENDER FILES */
+
+function renderFiles(){
+
+    fileCount.textContent=selectedFiles.length;
+
+    const total=selectedFiles.reduce(
+        (sum,file)=>sum+file.size,
+        0
+    );
+
+    totalSize.textContent=formatSize(total);
+
+    const platform = iklTransfer.getPlatform();
+
+    sendButton.disabled =
+        transferInProgress ||
+        (
+            platform === "windows"
+                ? selectedFiles.length === 0
+                : platform === "android"
+                    ? !selectedDeviceId
+                    : true
+        );
+
+    sendButton.textContent =
+        platform === "android"
+            ? "Choose & send files →"
+            : "Send files →";
+
+    if(selectedFiles.length===0){
+
+        fileList.innerHTML=`
+            <div class="empty-queue">
+                Your selected files will appear here.
+            </div>
+        `;
+
+        return;
+
+    }
+
+    fileList.replaceChildren();
+
+    selectedFiles.forEach((file,index)=>{
+
+        const row=document.createElement("div");
+        row.className="file-row";
+
+        const icon=document.createElement("div");
+        icon.className="file-icon";
+        icon.textContent=fileExtension(file.name);
+
+        const info=document.createElement("div");
+
+        const name=document.createElement("div");
+        name.className="file-name";
+        name.textContent=file.name;
+        name.title=file.name;
+
+        const meta=document.createElement("div");
+        meta.className="file-meta";
+        meta.textContent=file.type||"Unknown file type";
+
+        info.append(name,meta);
+
+        const size=document.createElement("div");
+        size.className="file-size";
+        size.textContent=formatSize(file.size);
+
+        const remove=document.createElement("button");
+        remove.className="remove-file";
+        remove.textContent="×";
+        remove.setAttribute("aria-label","Remove "+file.name);
+
+        remove.addEventListener("click",()=>{
+
+            selectedFiles.splice(index,1);
+
+            renderFiles();
+
+        });
+
+        row.append(icon,info,size,remove);
+
+        fileList.append(row);
+
+    });
+
+}
+
+
+/* ADD FILES */
+
+function addFiles(files){
+
+    const incoming = [...files];
+
+    incoming.forEach(file => {
+
+        const duplicate = selectedFiles.some(existing => {
+
+            if (file.path && existing.path) {
+                return existing.path === file.path;
+            }
+
+            return (
+                existing.name === file.name &&
+                existing.size === file.size &&
+                existing.lastModified === file.lastModified
+            );
+
+        });
+
+        if (!duplicate) {
+            selectedFiles.push(file);
+        }
+
+    });
+
+    renderFiles();
+
+}
+
+
+/* FILE PICKER */
+
+async function chooseFiles(){
+
+    const platform = iklTransfer.getPlatform();
+
+    if (platform === "windows") {
+
+        try {
+
+            const files = await iklTransfer.pickFiles();
+
+            if (files && files.length) {
+                addFiles(files);
+            }
+
+        } catch (error) {
+
+            console.error(
+                "[IKL TRANSFER] File picker failed:",
+                error
+            );
+
+            document.getElementById("networkStatus").textContent =
+                "FILE PICKER ERROR";
+
+        }
+
+        return;
+    }
+
+    if (platform === "android") {
+        await sendAndroidFilesToWindows();
+    }
+
+}
+
+document.getElementById("chooseFilesButton")
+.addEventListener("click", chooseFiles);
+
+fileInput.addEventListener("change",()=>{
+
+    addFiles(fileInput.files);
+
+    fileInput.value="";
+
+});
+
+
+/* ANDROID → WINDOWS FILE TRANSFER */
+
+async function sendAndroidFilesToWindows(){
+
+    if (transferInProgress) {
+        return;
+    }
+
+    if (iklTransfer.getPlatform() !== "android") {
+        return;
+    }
+
+    if (!selectedDeviceId) {
+
+        alert("Select a paired Windows device first.");
+
+        return;
+    }
+
+    const plugin =
+        window.Capacitor?.Plugins?.IKLTransfer;
+
+    if (!plugin) {
+
+        alert("Android transfer plugin unavailable.");
+
+        return;
+    }
+
+    transferInProgress = true;
+
+    renderFiles();
+
+    let progressListener = null;
+
+    try {
+
+        progressListener = await plugin.addListener(
+            "outgoingTransferProgress",
+            event => {
+
+                sendButton.textContent =
+                    event.stage === "sending"
+                        ? "Sending..."
+                        : "Preparing...";
+
+                engineNote.textContent =
+                    event.message || "Processing transfer...";
+            }
+        );
+
+    } catch (error) {
+
+        console.warn(
+            "[IKL TRANSFER] Progress listener unavailable:",
+            error
+        );
+
+    }
+
+    const engineNote =
+        document.querySelector("#transferView .engine-note");
+
+    sendButton.textContent = "Opening file picker...";
+
+    engineNote.textContent =
+        "Select the files you want to send to Windows.";
+
+    try {
+
+        const result = await plugin.execute({
+            action: "sendFileToWindows",
+            deviceId: selectedDeviceId
+        });
+
+        if (result.success !== true) {
+
+            const failedResult = result.results?.find(
+                item => item.success !== true
+            );
+
+            throw new Error(
+                failedResult?.message ||
+                result.message ||
+                "File transfer failed."
+            );
+        }
+
+        engineNote.textContent =
+            result.message || "File transfer completed successfully.";
+
+        console.log(
+            "[IKL TRANSFER] Android → Windows result:",
+            result
+        );
+
+    } catch (error) {
+
+        engineNote.textContent =
+            `Transfer stopped: ${error.message}`;
+
+        console.error(
+            "[IKL TRANSFER] Android → Windows failed:",
+            error
+        );
+
+    } finally {
+
+        if (progressListener) {
+            await progressListener.remove();
+        }
+
+        transferInProgress = false;
+
+        renderFiles();
+
+    }
+
+}
+
+
+/* DROPZONE */
+
+dropzone.addEventListener("click",event=>{
+
+    if(event.target.closest("button")) return;
+
+    chooseFiles();
+
+});
+
+dropzone.addEventListener("keydown",event=>{
+
+    if(event.key==="Enter"||event.key===" "){
+
+        event.preventDefault();
+        chooseFiles();
+
+    }
+
+});
+
+
+["dragenter","dragover"].forEach(type=>{
+
+    dropzone.addEventListener(type,event=>{
+
+        event.preventDefault();
+
+        dropzone.classList.add("dragover");
+
+    });
+
+});
+
+
+["dragleave","drop"].forEach(type=>{
+
+    dropzone.addEventListener(type,event=>{
+
+        event.preventDefault();
+
+        dropzone.classList.remove("dragover");
+
+    });
+
+});
+
+
+dropzone.addEventListener("drop",event=>{
+
+    if (iklTransfer.getPlatform() === "windows") {
+
+        console.log(
+            "[IKL TRANSFER] Use the native file picker on Windows."
+        );
+
+        return;
+    }
+
+    addFiles(event.dataTransfer.files);
+
+});
+
+
+/* CLEAR QUEUE */
+
+document.getElementById("clearQueueButton")
+.addEventListener("click",()=>{
+
+    selectedFiles=[];
+
+    renderFiles();
+
+});
+
+
+/* =========================================================
+   TRANSFER BUTTON
+========================================================= */
+
+sendButton.addEventListener("click", async () => {
+
+    if (transferInProgress) {
+        return;
+    }
+
+    const platform = iklTransfer.getPlatform();
+
+    if (platform === "android") {
+        await sendAndroidFilesToWindows();
+        return;
+    }
+
+    if (platform !== "windows") {
+        return;
+    }
+
+    if (!selectedDeviceId) {
+
+        alert("Select a paired Android device first.");
+
+        return;
+    }
+
+    if (selectedFiles.length === 0) {
+        return;
+    }
+
+    transferInProgress = true;
+
+    sendButton.disabled = true;
+
+    const engineNote =
+        document.querySelector("#transferView .engine-note");
+
+    const filesToSend = [...selectedFiles];
+
+    let completed = 0;
+
+    try {
+
+        for (let index = 0; index < filesToSend.length; index++) {
+
+            const file = filesToSend[index];
+
+            if (!file.path) {
+                throw new Error(
+                    `${file.name} has no native file path.`
+                );
+            }
+
+            sendButton.textContent =
+                `Sending ${index + 1}/${filesToSend.length}...`;
+
+            engineNote.textContent =
+                `Waiting for Android approval: ${file.name}`;
+
+            console.log(
+                "[IKL TRANSFER] Sending:",
+                file.name
+            );
+
+            const transferResult = await iklTransfer.send(
+                selectedDeviceId,
+                file.path
+            );
+
+            recordTransferHistory({
+
+                direction: "outgoing",
+
+                transferId:
+                    transferResult?.transferId ||
+                    transferResult?.transfer_id ||
+                    null,
+
+                fileName: file.name,
+
+                fileSize: file.size,
+
+                deviceName: "Paired Android device",
+
+                sha256: transferResult?.sha256 || ""
+
+            });
+
+            completed++;
+
+            selectedFiles =
+                selectedFiles.filter(existing =>
+                    existing !== file
+                );
+
+            renderFiles();
+
+            engineNote.textContent =
+                `${completed}/${filesToSend.length} files transferred.`;
+
+        }
+
+        engineNote.textContent =
+            `Transfer completed successfully. ${completed} file(s) sent.`;
+
+        console.log(
+            "[IKL TRANSFER] Queue completed."
+        );
+
+    } catch (error) {
+
+        engineNote.textContent =
+            `Transfer stopped: ${error.message}`;
+
+        console.error(
+            "[IKL TRANSFER] Transfer failed:",
+            error
+        );
+
+    } finally {
+
+        transferInProgress = false;
+
+        renderFiles();
+
+    }
+
+});
+
+/* =========================================================
+   IKL TRANSFER — NATIVE BRIDGE
+   IKL Technologies™
+   Engineered To Break Limits.
+========================================================= */
+
+window.iklTransfer = (() => {
+
+    const state = {
+        initialized: false,
+        running: false,
+        connected: false,
+        devices: [],
+        transfers: [],
+        platform: "web"
+    };
+
+    const listeners = {};
+
+    function emit(event, data = {}) {
+        (listeners[event] || []).forEach(callback => callback(data));
+    }
+
+    function on(event, callback) {
+        if (!listeners[event]) listeners[event] = [];
+
+        listeners[event].push(callback);
+
+        return () => {
+            listeners[event] =
+                listeners[event].filter(fn => fn !== callback);
+        };
+    }
+
+    function detectPlatform() {
+
+        if (window.__TAURI__?.core?.invoke) {
+            return "windows";
+        }
+
+        if (window.Capacitor?.isNativePlatform?.()) {
+            return "android";
+        }
+
+        return "web";
+    }
+
+    async function invokeNative(action, payload = {}) {
+
+        state.platform = detectPlatform();
+
+        if (state.platform === "windows") {
+
+            const tauriInvoke = window.__TAURI__?.core?.invoke;
+
+            if (!tauriInvoke) {
+                throw new Error("Tauri API unavailable.");
+            }
+
+            switch (action) {
+
+                case "status":
+                    return await tauriInvoke("get_status");
+
+                case "start":
+                    return await tauriInvoke("start");
+
+                case "stop":
+                    return await tauriInvoke("stop");
+
+                default:
+                    return await tauriInvoke("engine_action", {
+                        request: {
+                            action,
+                            payload
+                        }
+                    });
+            }
+        }
+
+        if (state.platform === "android") {
+
+            const plugin = window.Capacitor?.Plugins?.IKLTransfer;
+
+            if (!plugin) {
+                throw new Error("Android transfer plugin unavailable.");
+            }
+
+            return await plugin.execute({ action, payload });
+        }
+
+        throw new Error(
+            "Native transfer engine unavailable."
+        );
+    }
+
+    function validate(result) {
+        if (result?.success === false) {
+            throw new Error(result.message || "Native operation failed.");
+        }
+
+        return result;
+    }
+
+    async function start() {
+
+        try {
+            const result = validate(
+                await invokeNative("start")
+            );
+
+            state.running = true;
+            state.initialized = true;
+
+            emit("started", result);
+
+            return true;
+
+        } catch (error) {
+
+            emit("error", {
+                action: "start",
+                message: error.message
+            });
+
+            return false;
+        }
+    }
+
+    async function stop() {
+
+        try {
+            const result = validate(
+                await invokeNative("stop")
+            );
+
+            state.running = false;
+            state.connected = false;
+            state.devices = [];
+
+            emit("stopped", result);
+
+            return true;
+
+        } catch (error) {
+
+            emit("error", {
+                action: "stop",
+                message: error.message
+            });
+
+            return false;
+        }
+    }
+
+    async function discover() {
+
+        if (!state.running) {
+            throw new Error("Transfer service is not running.");
+        }
+
+        const result = validate(
+            await invokeNative("discover")
+        );
+
+        state.devices = result.devices || [];
+
+        emit("devicesUpdated", state.devices);
+
+        return state.devices;
+    }
+
+    async function pair(deviceId, ip, pin) {
+
+    if (!deviceId) {
+        throw new Error("Device ID required.");
+    }
+
+    if (state.platform === "windows" && !ip) {
+        throw new Error("Android IP address required.");
+    }
+
+    if (!/^\d{6}$/.test(pin || "")) {
+        throw new Error("A valid six-digit pairing PIN is required.");
+    }
+
+    const result = validate(
+        await invokeNative("pair", {
+            deviceId,
+            ip,
+            pin,
+            deviceName: "IKL Windows Device"
+        })
+    );
+
+    state.connected = result.success === true;
+
+    emit("paired", result);
+
+    return result;
+}
+
+
+    async function pickFiles() {
+
+        if (state.platform !== "windows") {
+            throw new Error(
+                "Native Windows file picker unavailable."
+            );
+        }
+
+        const files = await window.__TAURI__.core.invoke(
+            "pick_files"
+        );
+
+        return files || [];
+    }
+
+    async function authenticate(deviceId) {
+
+        if (state.platform !== "windows") {
+            throw new Error(
+                "Authentication must be initiated from Windows."
+            );
+        }
+
+        if (!deviceId) {
+            throw new Error("Device ID required.");
+        }
+
+        const result = validate(
+            await invokeNative("authenticate", {
+                deviceId
+            })
+        );
+
+        if (result.success !== true) {
+            throw new Error(
+                result.message || "Device authentication failed."
+            );
+        }
+
+        emit("authenticated", result);
+
+        return result;
+    }
+
+
+    async function send(deviceId, filePath) {
+
+        if (state.platform !== "windows") {
+            throw new Error(
+                "File sending is currently supported from Windows."
+            );
+        }
+
+        if (!deviceId) {
+            throw new Error("No transfer destination selected.");
+        }
+
+        if (!filePath) {
+            throw new Error("File path is missing.");
+        }
+
+        const result = validate(
+            await invokeNative("sendFile", {
+                deviceId,
+                filePath
+            })
+        );
+
+        emit("transferStarted", result);
+
+        return result;
+    }
+
+    async function receive() {
+
+        const result = validate(
+            await invokeNative("receive")
+        );
+
+        emit("incomingTransfer", result);
+
+        return result;
+    }
+
+    async function getDevices() {
+        return [...state.devices];
+    }
+
+    async function getStatus() {
+
+        try {
+
+            const nativeStatus = await invokeNative("status");
+
+            state.platform = nativeStatus.platform || detectPlatform();
+            state.running = nativeStatus.running === true;
+            state.initialized = true;
+
+            return {
+                ...state,
+                ...nativeStatus,
+                platform: state.platform,
+                initialized: true,
+                engineAvailable:
+                    nativeStatus.engineAvailable === true ||
+                    nativeStatus.engine_available === true
+            };
+
+        } catch (error) {
+
+            return {
+                ...state,
+                platform: detectPlatform(),
+                initialized: false,
+                engineAvailable: false,
+                error: error.message
+            };
+        }
+    }
+
+    /* ANDROID NATIVE EVENTS + INITIALIZATION */
+
+async function initialize() {
+
+    state.platform = detectPlatform();
+
+    try {
+
+        if (state.platform === "android") {
+
+            const plugin =
+                window.Capacitor?.Plugins?.IKLTransfer;
+
+            if (!plugin) {
+                throw new Error("Android transfer plugin unavailable.");
+            }
+
+            // Register events BEFORE starting the listener.
+            await plugin.addListener(
+                "pairingRequest",
+                request => {
+                    emit("pairingRequest", request);
+                }
+            );
+
+            await plugin.addListener(
+                "listenerError",
+                error => {
+                    emit("error", {
+                        action: "listener",
+                        message: error.message
+                    });
+                }
+            );
+
+            await plugin.addListener(
+                "pairingExpired",
+                () => {
+                    pendingPairingRequest = null;
+
+                    document.getElementById(
+                        "incomingPairingPin"
+                    ).value = "";
+
+                    pairingActionStatus.textContent =
+                        "Pairing request expired. Ask the Windows device to try again.";
+
+                    incomingPairModal.classList.remove("open");
+                }
+            );
+
+            // Register incoming file approval BEFORE starting the listener.
+
+            await plugin.addListener(
+                "incomingTransfer",
+                transfer => {
+                    emit("incomingTransfer", transfer);
+                }
+            );
+
+            await plugin.addListener(
+                "transferCompleted",
+                transfer => {
+                    emit("transferCompleted", transfer);
+                }
+            );
+
+            const started = await start();
+
+            if (!started) {
+                throw new Error("Android listener failed to start.");
+            }
+
+            const transferListener =
+                await plugin.execute({
+                    action: "startTransferListener"
+                });
+
+            if (transferListener.success !== true) {
+                throw new Error(
+                    transferListener.message ||
+                    "Android transfer listener failed to start."
+                );
+            }
+
+            console.log(
+                "[IKL TRANSFER] Transfer authentication listener started:",
+                transferListener
+            );
+
+        } else if (state.platform === "windows") {
+
+            await getStatus();
+
+            const tauriEvent =
+                window.__TAURI__?.event;
+
+            const tauriInvoke =
+                window.__TAURI__?.core?.invoke;
+
+            if (!tauriEvent?.listen || !tauriInvoke) {
+                throw new Error(
+                    "Windows receiver API unavailable."
+                );
+            }
+
+            // Register incoming transfer events BEFORE starting the receiver.
+
+            await tauriEvent.listen(
+                "incomingTransfer",
+                event => {
+
+                    const transfer = event.payload;
+
+                    console.log(
+                        "[IKL TRANSFER] Incoming Android transfer:",
+                        transfer
+                    );
+
+                    emit("incomingTransfer", transfer);
+
+                }
+            );
+
+            // Start the Windows incoming transfer receiver.
+
+           const receiverResult = await tauriInvoke("start_receiver");
+
+if (!receiverResult.success) {
+    throw new Error(receiverResult.message);
+}
+
+console.log("[IKL TRANSFER] Windows receiver started.");
+        } else {
+
+            throw new Error(
+                "IKL Transfer requires the native Android or Windows application."
+            );
+
+        }
+
+        emit("initialized", {
+            platform: state.platform,
+            running: state.running
+        });
+
+        return true;
+
+    } catch (error) {
+
+        emit("error", {
+            action: "initialize",
+            message: error.message
+        });
+
+        return false;
+    }
+}
+
+
+/* =========================================================
+   PUBLIC API
+========================================================= */
+
+return {
+    initialize,
+    start,
+    stop,
+    discover,
+    pair,
+    pickFiles,
+    authenticate,
+    send,
+    receive,
+    getDevices,
+    getStatus,
+    getPlatform: detectPlatform,
+    on
+};
+
+})();
+
+
+/* =========================================================
+   IKL TRANSFER — INCOMING PAIRING APPROVAL
+========================================================= */
+
+const incomingPairModal =
+    document.getElementById("incomingPairModal");
+
+const pairingActionStatus =
+    document.getElementById("pairingActionStatus");
+
+let pendingPairingRequest = null;
+let pairingActionInProgress = false;
+
+
+/* RECEIVE REQUEST */
+
+iklTransfer.on("pairingRequest", request => {
+
+    console.log(
+        "[IKL TRANSFER] Incoming pairing request:",
+        request
+    );
+
+    if(pendingPairingRequest){
+
+        console.warn(
+            "[IKL TRANSFER] Another request is already pending."
+        );
+
+        return;
+    }
+
+    pendingPairingRequest = request;
+
+const deviceName = request.deviceName || "Unknown device";
+
+document.getElementById("incomingPairingMessage").textContent =
+    `${deviceName} wants to pair with your device.`;
+
+document.getElementById("incomingDeviceName").textContent =
+    deviceName;
+
+    document.getElementById("incomingDevicePlatform").textContent =
+        request.platform || "Unknown";
+
+    document.getElementById("incomingDeviceAddress").textContent =
+        request.address || "Unknown";
+
+    pairingActionStatus.textContent =
+        "Review the device before approving.";
+
+    incomingPairModal.classList.add("open");
+
+});
+
+
+
+
+/* APPROVE REQUEST */
+
+async function acceptPairing() {
+
+    if (!pendingPairingRequest || pairingActionInProgress) {
+        return;
+    }
+
+    pairingActionInProgress = true;
+
+    const button =
+        document.getElementById("acceptPairingButton");
+
+    button.disabled = true;
+
+    pairingActionStatus.textContent =
+        "Approving connection...";
+
+    try {
+
+        const plugin =
+            window.Capacitor?.Plugins?.IKLTransfer;
+
+        if (!plugin) {
+            throw new Error("Android plugin unavailable.");
+        }
+
+        const pin = document
+    .getElementById("incomingPairingPin")
+    .value.trim();
+
+if (!/^\d{6}$/.test(pin)) {
+    throw new Error("Enter the six-digit pairing PIN.");
+}
+
+const result = await plugin.execute({
+    action: "accept",
+    pin: pin
+});
+
+if (result.success !== true || result.accepted !== true) {
+    throw new Error(result.message || "Pairing approval was not confirmed.");
+}
+
+pendingPairingRequest = null;
+
+        console.log(
+            "[IKL TRANSFER] Pairing accepted:",
+            result
+        );
+
+        pairingActionStatus.textContent =
+            "Connection approved.";
+
+        document.getElementById("incomingPairingPin").value = "";
+
+        incomingPairModal.classList.remove("open");
+
+        await loadPairedDevices();
+
+    } catch (error) {
+
+        console.error(
+            "[IKL TRANSFER] Pairing approval failed:",
+            error
+        );
+
+        pairingActionStatus.textContent =
+            error.message;
+
+    } finally {
+
+        pairingActionInProgress = false;
+        button.disabled = false;
+
+    }
+
+}
+
+
+/* REJECT REQUEST */
+
+async function rejectPairing() {
+
+    if (!pendingPairingRequest || pairingActionInProgress) {
+        return;
+    }
+
+    pairingActionInProgress = true;
+
+    const button =
+        document.getElementById("rejectPairingButton");
+
+    button.disabled = true;
+
+    pairingActionStatus.textContent =
+        "Rejecting connection...";
+
+    try {
+
+        const plugin =
+            window.Capacitor?.Plugins?.IKLTransfer;
+
+        if (!plugin) {
+            throw new Error("Android plugin unavailable.");
+        }
+
+        const result = await plugin.execute({
+            action: "reject"
+        });
+
+        if (result.success !== true || result.accepted !== false) {
+            throw new Error("Pairing rejection was not confirmed.");
+        }
+
+        console.log(
+            "[IKL TRANSFER] Pairing rejected:",
+            result
+        );
+
+        pendingPairingRequest = null;
+
+        incomingPairModal.classList.remove("open");
+
+    } catch (error) {
+
+        console.error(
+            "[IKL TRANSFER] Pairing rejection failed:",
+            error
+        );
+
+        pairingActionStatus.textContent =
+            error.message;
+
+    } finally {
+
+        pairingActionInProgress = false;
+        button.disabled = false;
+
+    }
+
+}
+
+
+/* BUTTON EVENTS */
+
+document.getElementById("acceptPairingButton")
+    .addEventListener("click", acceptPairing);
+
+document.getElementById("rejectPairingButton")
+    .addEventListener("click", rejectPairing);
+
+/* =========================================================
+   INCOMING FILE TRANSFER APPROVAL
+========================================================= */
+
+const incomingTransferModal =
+    document.getElementById("incomingTransferModal");
+
+const incomingTransferStatus =
+    document.getElementById("incomingTransferStatus");
+
+let pendingIncomingTransfer = null;
+let incomingTransferActionInProgress = false;
+
+
+/* RECEIVE REQUEST */
+
+iklTransfer.on("incomingTransfer", transfer => {
+
+    console.log(
+        "[IKL TRANSFER] Incoming file request:",
+        transfer
+    );
+
+    if (pendingIncomingTransfer) {
+        console.warn(
+            "[IKL TRANSFER] Another incoming transfer is already pending."
+        );
+        return;
+    }
+
+    pendingIncomingTransfer = transfer;
+
+    document.getElementById("incomingTransferFileName").textContent =
+        transfer.fileName || "Unknown file";
+
+    document.getElementById("incomingTransferFileSize").textContent =
+        formatSize(transfer.fileSize || 0);
+
+    document.getElementById("incomingTransferDeviceName").textContent =
+        transfer.senderDeviceName ||
+        transfer.senderDeviceId ||
+        "Unknown device";
+
+    incomingTransferStatus.textContent =
+        "Review the file before accepting.";
+
+    incomingTransferModal.classList.add("open");
+
+});
+
+
+/* ACCEPT FILE */
+
+async function acceptIncomingTransfer() {
+
+    if (
+        !pendingIncomingTransfer ||
+        incomingTransferActionInProgress
+    ) {
+        return;
+    }
+
+    incomingTransferActionInProgress = true;
+
+    const button =
+        document.getElementById("acceptTransferButton");
+
+    button.disabled = true;
+
+    incomingTransferStatus.textContent =
+        "Preparing to receive file...";
+
+    try {
+
+        let result;
+
+        if (iklTransfer.getPlatform() === "android") {
+
+            const plugin =
+                window.Capacitor?.Plugins?.IKLTransfer;
+
+            if (!plugin) {
+                throw new Error("Android plugin unavailable.");
+            }
+
+            result = await plugin.execute({
+                action: "acceptTransfer"
+            });
+
+        } else if (iklTransfer.getPlatform() === "windows") {
+
+            result = await window.__TAURI__.core.invoke(
+                "respond_to_incoming_transfer",
+                {
+                    transferId:
+                        pendingIncomingTransfer.transferId ||
+                        pendingIncomingTransfer.transfer_id,
+                    accepted: true
+                }
+            );
+
+        } else {
+
+            throw new Error("Native transfer engine unavailable.");
+
+        }
+
+        if (result?.success === false) {
+            throw new Error(
+                result.message || "File transfer approval failed."
+            );
+        }
+
+        console.log(
+            "[IKL TRANSFER] Incoming transfer accepted:",
+            result
+        );
+
+        incomingTransferStatus.textContent =
+    "Transfer accepted. Receiving file...";
+
+        pendingIncomingTransfer = null;
+
+        incomingTransferModal.classList.remove("open");
+
+    } catch (error) {
+
+        console.error(
+            "[IKL TRANSFER] Incoming transfer failed:",
+            error
+        );
+
+        incomingTransferStatus.textContent =
+            error.message;
+
+    } finally {
+
+        incomingTransferActionInProgress = false;
+        button.disabled = false;
+
+    }
+
+}
+
+
+/* REJECT FILE */
+
+async function rejectIncomingTransfer() {
+
+    if (
+        !pendingIncomingTransfer ||
+        incomingTransferActionInProgress
+    ) {
+        return;
+    }
+
+    incomingTransferActionInProgress = true;
+
+    const button =
+        document.getElementById("rejectTransferButton");
+
+    button.disabled = true;
+
+    incomingTransferStatus.textContent =
+        "Rejecting incoming file...";
+
+    try {
+
+        let result;
+
+        if (iklTransfer.getPlatform() === "android") {
+
+            const plugin =
+                window.Capacitor?.Plugins?.IKLTransfer;
+
+            if (!plugin) {
+                throw new Error("Android plugin unavailable.");
+            }
+
+            result = await plugin.execute({
+                action: "rejectTransfer"
+            });
+
+        } else if (iklTransfer.getPlatform() === "windows") {
+
+            result = await window.__TAURI__.core.invoke(
+                "respond_to_incoming_transfer",
+                {
+                    transferId:
+                        pendingIncomingTransfer.transferId ||
+                        pendingIncomingTransfer.transfer_id,
+                    accepted: false
+                }
+            );
+
+        } else {
+
+            throw new Error("Native transfer engine unavailable.");
+
+        }
+
+        if (result?.success === false) {
+            throw new Error(
+                result.message || "Could not reject transfer."
+            );
+        }
+
+        pendingIncomingTransfer = null;
+
+        incomingTransferModal.classList.remove("open");
+
+        console.log(
+            "[IKL TRANSFER] Incoming transfer rejected:",
+            result
+        );
+
+    } catch (error) {
+
+        console.error(
+            "[IKL TRANSFER] Transfer rejection failed:",
+            error
+        );
+
+        incomingTransferStatus.textContent =
+            error.message;
+
+    } finally {
+
+        incomingTransferActionInProgress = false;
+        button.disabled = false;
+
+    }
+
+}
+
+
+/* =========================================================
+   COMPLETED TRANSFER HISTORY EVENTS
+========================================================= */
+
+iklTransfer.on("transferCompleted", transfer => {
+
+    console.log(
+        "[IKL TRANSFER] Transfer completed:",
+        transfer
+    );
+
+    recordTransferHistory({
+
+        direction:
+            transfer.direction === "outgoing"
+                ? "outgoing"
+                : "incoming",
+
+        transferId:
+            transfer.transferId ||
+            transfer.transfer_id,
+
+        fileName:
+            transfer.fileName ||
+            transfer.name,
+
+        fileSize:
+            transfer.fileSize ??
+            transfer.size,
+
+        deviceName:
+            transfer.deviceName ||
+            transfer.senderDeviceName ||
+            transfer.senderDeviceId ||
+            "Paired device",
+
+        sha256: transfer.sha256 || ""
+
+    });
+
+});
+
+
+/* BUTTON EVENTS */
+
+document.getElementById("acceptTransferButton")
+    .addEventListener("click", acceptIncomingTransfer);
+
+document.getElementById("rejectTransferButton")
+    .addEventListener("click", rejectIncomingTransfer);
+
+
+/* =========================================================
+   EVENT EXAMPLES
+========================================================= */
+
+iklTransfer.on("devicesUpdated", devices => {
+    console.log("[IKL TRANSFER] Devices:", devices);
+});
+
+iklTransfer.on("transferStarted", transfer => {
+    console.log("[IKL TRANSFER] Transfer started:", transfer);
+});
+
+iklTransfer.on("incomingTransfer", transfer => {
+    console.log("[IKL TRANSFER] Incoming transfer:", transfer);
+});
+
+
+
+iklTransfer.on("error", error => {
+
+    console.error("[IKL TRANSFER]",error);
+
+    document.getElementById("networkStatus").textContent =
+        "ENGINE ERROR";
+
+});
+
+console.log(
+    "[IKL TRANSFER] Bridge initialized:",
+    iklTransfer
+);
+
+
+/* =========================================================
+   INITIALIZE IKL TRANSFER
+========================================================= */
+
+renderFiles();
+
+renderTransferHistory();
+
+iklTransfer.on("initialized",status=>{
+
+    const networkStatus =
+        document.getElementById("networkStatus");
+
+    networkStatus.textContent =
+        status.running
+            ? "ENGINE RUNNING"
+            : "ENGINE STOPPED";
+
+    console.log(
+        "[IKL TRANSFER] Initialization complete:",
+        status
+    );
+
+});
+
+iklTransfer.initialize().then(() => {
+
+    loadPairedDevices();
+
+});
+
+</script>
+
+</body>
+</html>
